@@ -43,7 +43,7 @@ public class DCMotor {
     public void changePercentSpeed(int change) {
         if (debounce > 0) return;
 
-        final int maxDebounce = 30;
+        final int maxDebounce = 15;
         currPercentSpeed = Math.max(Math.min(currPercentSpeed + change, 100), 0);
         debounce = maxDebounce;
     }

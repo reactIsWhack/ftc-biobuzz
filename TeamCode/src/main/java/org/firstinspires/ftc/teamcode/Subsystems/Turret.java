@@ -14,6 +14,7 @@
         public void init(HardwareMap hwMap) {
             turretMotor = new DCMotor();
             turretMotor.init(hwMap, "turretMotor", true, 0);
+            turretMotor.resetEncoder();
         }
 
         public void resetEncoder() {
@@ -30,7 +31,7 @@
             tm.addData("tpr", turretMotor.getTpr());
             tm.addData("angle", angleTicks/turretMotor.getTpr() * 360);
 
-            final double kp = 4; // 4
+            final double kp = 2.5;
 
             double percentSpeed = kp * error;
             //double targetPosition = turretMotor.getPosition() + changePosition;

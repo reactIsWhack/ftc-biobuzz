@@ -1,11 +1,17 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
-import
-        com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Hardware.ControlHubIMU;
 import org.firstinspires.ftc.teamcode.Hardware.DCMotor;
+
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.Utils.ConstantsUtil;
 
 public class Drivetrain {
     /*
@@ -33,6 +39,7 @@ public class Drivetrain {
         frontLeftMotor.reverseDirection();
 
         imu.init(hardwareMap);
+
     }
 
     public double[] adjustXYCentricDrive(double left_y, double left_x) {
@@ -57,17 +64,19 @@ public class Drivetrain {
     }
 
     public void drive(double left_y, double left_x, double turn) {
-        double[] newXY = adjustXYCentricDrive(left_y, left_x);
-        double fwd = newXY[0];
-        double str = newXY[1];
+        //double[] newXY = adjustXYCentricDrive(left_y, left_x);
+        //double fwd = newXY[0];
+        //double str = newXY[1];
         //double fwd = left_y;
         //double str = left_x;
+        double fwd = left_y;
+        double str = -left_x;
         double maxPower = Math.max(1, Math.abs(fwd) + Math.abs(str) + Math.abs(turn));
 
         telemetry.addData("fwd", fwd);
         telemetry.addData("str", str);
         telemetry.addData("max power", maxPower);
-        double maxPercent = 0.3;
+        double maxPercent = 0.65;
         double fl = (fwd + str + turn)/maxPower * maxPercent * 100;
         double fr = (fwd - str - turn)/maxPower * maxPercent * 100;
         double bl = (fwd - str + turn)/maxPower * maxPercent * 100;
