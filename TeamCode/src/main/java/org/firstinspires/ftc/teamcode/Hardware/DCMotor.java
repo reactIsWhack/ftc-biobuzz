@@ -1,7 +1,8 @@
-package org.firstinspires.ftc.teamcode.MotorControl;
+package org.firstinspires.ftc.teamcode.Hardware;
 
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Utils.ConstantsUtil;
@@ -9,13 +10,13 @@ import org.firstinspires.ftc.teamcode.Utils.ConstantsUtil;
 public class DCMotor {
 
     private DcMotorEx myMotor;
-    private double tpr;
+    final private double tprTurn = 145.1;
+    private double tprNormal;
     private double maxRPM;
 
-    private double maxTPS;
+    private double maxTps;
 
     private double currentVelocity = 0;
-    private double targetVelocity = 0;
 
     private double error = 0;
     private double kp;
@@ -23,19 +24,17 @@ public class DCMotor {
 
     private double currPercentSpeed;
     private int debounce = 0;
-    private double dvTracker = 0;
     private double measuredVel = 0;
 
     public void init(HardwareMap hwMap, String motorName, boolean useP, double initPercent) {
         myMotor = hwMap.get(DcMotorEx.class, motorName);
+        myMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        myMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
-        tpr = myMotor.getMotorType().getTicksPerRev();
-
+        tprNormal = myMotor.getMotorType().getTicksPerRev();
         maxRPM = myMotor.getMotorType().getMaxRPM();
 
-        maxTPS = maxRPM*tpr/60;
+        maxTps = maxRPM*tprNormal/60;
         this.kp = ConstantsUtil.getDCMotorKp();
         this.useP = useP;
         currPercentSpeed = initPercent;
@@ -49,7 +48,7 @@ public class DCMotor {
         debounce = maxDebounce;
     }
 
-    public void setPercentSpeed(int newPercentSpeed) {
+    public void setPercentSpeed(double newPercentSpeed) {
         currPercentSpeed = newPercentSpeed;
     }
 
@@ -57,12 +56,11 @@ public class DCMotor {
         debounce = Math.max(debounce-1, 0);
     }
 
-    public void runMotor() {
+    public void runMotor(double tpr) {
         double currentSpeedRPM = maxRPM * (currPercentSpeed/100);
         double speedAsTPS = currentSpeedRPM * tpr / 60;
 
         if (useP) {
-            targetVelocity = speedAsTPS;
             setVelocity(speedAsTPS);
         } else {
             myMotor.setVelocity(speedAsTPS);
@@ -74,25 +72,37 @@ public class DCMotor {
         measuredVel = myMotor.getVelocity();
         double dv = kp * error;
         double newVelocity = myMotor.getVelocity() + dv;
-        newVelocity = Math.max(Math.min(newVelocity, maxTPS), -maxTPS);
+        newVelocity = Math.max(Math.min(newVelocity, maxTps), -maxTps);
         myMotor.setVelocity(newVelocity);
         currentVelocity = newVelocity;
-        dvTracker = dv;
     }
-    public int getTickCnt() {
-        return myMotor.getCurrentPosition();
-    }
-
-    public double getTpr() {
-        return tpr;
+    public void reverseDirection() {
+        myMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public double getTargetVelocity() {
-        return targetVelocity;
+    public void stopMotor() {
+        setVelocity(0);
+    }
+
+    public void setPower(double power) {
+        myMotor.setPower(power);
+    }
+
+    public double getTprTurn() {
+        return tprTurn;
+    }
+    public double getTprNormal() {
+        return tprNormal;
+    }
+    public void resetEncoder(){
+        myMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 
     public double getError() {
         return error;
+    }
+    public double getTpr() {
+        return tprTurn;
     }
     public double getCurrPercentSpeed() {
         return currPercentSpeed;
@@ -101,12 +111,12 @@ public class DCMotor {
         return currentVelocity;
     }
     public double getMaxTps() {
-        return maxTPS;
-    }
-    public double getDv() {
-        return dvTracker;
+        return maxTps;
     }
     public double getMeasuredVel() {
         return measuredVel;
+    }
+    public double getPosition() {
+        return myMotor.getCurrentPosition();
     }
 }
