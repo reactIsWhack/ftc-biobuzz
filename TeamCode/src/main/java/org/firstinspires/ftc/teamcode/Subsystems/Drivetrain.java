@@ -103,4 +103,11 @@ public class Drivetrain {
         //rearRightMotor.setPower(br);
         //rearLeftMotor.setPower(bl);
     }
+
+    public void driveFL(double power) {
+        rearRightMotor.setPercentSpeed(power*100);
+        frontLeftMotor.setPercentSpeed(power*100);
+        rearRightMotor.runMotor(rearRightMotor.getTprNormal());
+        frontLeftMotor.runMotor(frontLeftMotor.getTprNormal());
+    }
 }

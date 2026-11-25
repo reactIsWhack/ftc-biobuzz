@@ -20,16 +20,14 @@ public class CombinedTeleOp extends OpMode {
 
     private double range = 45;
     private double shootingMotorWarmUpSec = 1;
-    private double intakeWarmUpSec = 0.3;
     private ElapsedTime runtime = new ElapsedTime();
-
-    private ElapsedTime halfsecondcounter = new ElapsedTime();
-    private boolean prevHoldingB = false;
+    private double defaultShootingSpeed = 55;
+    private boolean prevHoldingA = false;
 
     @Override
     public void init() {
         drivetrain.init(hardwareMap, telemetry);
-        shootingMotor.init(hardwareMap, "shootingMotor", true, 60);
+        shootingMotor.init(hardwareMap, "shootingMotor", true, defaultShootingSpeed);
         intake.init(hardwareMap, intakeSpeedRegular);
         turret.init(hardwareMap);
     }
@@ -50,17 +48,19 @@ public class CombinedTeleOp extends OpMode {
         };
 
         if (gamepad1.a) intake.runIntake(intakeSpeedRegular);
+        if (gamepad1.b) intake.runIntake(-intakeSpeedRegular);
 
         if (gamepad2.y) shoot();
 
-        if (gamepad2.b) {
+        if (gamepad2.a) {
             // if not previously holding b, run shooting motor for 1 second, then start intake
-            if (!prevHoldingB) runtime.reset();
+            if (!prevHoldingA) runtime.reset();
 
             if (runtime.seconds() >= shootingMotorWarmUpSec) intake.runIntake(intakeSpeedRegular);
             shoot();
         }
-        prevHoldingB = gamepad2.b;
+        if (gamepad2.b) intake.runIntake(-intakeSpeedRegular);
+        prevHoldingA = gamepad2.a;
 
         if (!gamepad1.a && !gamepad1.y && !gamepad1.b && !gamepad2.a && !gamepad2.y && !gamepad2.b) {
             shootingMotor.stopMotor();
