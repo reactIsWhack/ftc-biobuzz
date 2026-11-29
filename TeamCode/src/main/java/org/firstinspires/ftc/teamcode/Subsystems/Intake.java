@@ -8,18 +8,26 @@ import org.firstinspires.ftc.teamcode.Hardware.DCMotor;
 public class Intake {
     private final DCMotor intakeMotorLeft = new DCMotor();
     private final DCMotor intakeMotorRight = new DCMotor();
+    private final double kpIntake = 5;
 
     public void init(HardwareMap hardwareMap, double initPercentSpeed) {
-        intakeMotorLeft.init(hardwareMap, "intakeMotorLeft", false, initPercentSpeed);
-        intakeMotorRight.init(hardwareMap, "intakeMotorRight", false, initPercentSpeed);
+        intakeMotorLeft.init(hardwareMap, "intakeMotorLeft", false, initPercentSpeed, kpIntake);
+        intakeMotorRight.init(hardwareMap, "intakeMotorRight", false, initPercentSpeed, kpIntake);
         intakeMotorRight.reverseDirection();
     }
 
     public void runIntake(double percentSpeed) {
-        intakeMotorLeft.setPercentSpeed(percentSpeed);
-        intakeMotorRight.setPercentSpeed(percentSpeed);
-        intakeMotorLeft.runMotor(intakeMotorLeft.getTprNormal());
-        intakeMotorRight.runMotor(intakeMotorRight.getTprNormal());
+//        intakeMotorLeft.setPower(percentSpeed);
+//        intakeMotorRight.setPower(-percentSpeed);
+        if(percentSpeed > 0){
+            intakeMotorLeft.setPower(0.1);
+            intakeMotorRight.setPower(-0.1);
+        }else{
+            intakeMotorLeft.setPower(-0.1);
+            intakeMotorRight.setPower(0.1);
+        }
+    //    intakeMotorLeft.runMotor(intakeMotorLeft.getTprNormal());
+      //  intakeMotorRight.runMotor(-intakeMotorRight.getTprNormal());
     }
 
     public void stopIntake() {

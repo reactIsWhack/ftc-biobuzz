@@ -26,7 +26,7 @@ public class DCMotor {
     private int debounce = 0;
     private double measuredVel = 0;
 
-    public void init(HardwareMap hwMap, String motorName, boolean useP, double initPercent) {
+    public void init(HardwareMap hwMap, String motorName, boolean useP, double initPercent, double kp) {
         myMotor = hwMap.get(DcMotorEx.class, motorName);
         myMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -35,7 +35,7 @@ public class DCMotor {
         maxRPM = myMotor.getMotorType().getMaxRPM();
 
         maxTps = maxRPM*tprNormal/60;
-        this.kp = ConstantsUtil.getDCMotorKp();
+        this.kp = kp;
         this.useP = useP;
         currPercentSpeed = initPercent;
     }
@@ -43,7 +43,7 @@ public class DCMotor {
     public void changePercentSpeed(int change) {
         if (debounce > 0) return;
 
-        final int maxDebounce = 15;
+        final int maxDebounce = 7;
         currPercentSpeed = Math.max(Math.min(currPercentSpeed + change, 100), 0);
         debounce = maxDebounce;
     }

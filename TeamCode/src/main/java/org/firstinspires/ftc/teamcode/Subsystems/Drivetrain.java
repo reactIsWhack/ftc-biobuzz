@@ -25,13 +25,14 @@ public class Drivetrain {
     final private DCMotor frontLeftMotor = new DCMotor();
     final private DCMotor frontRightMotor = new DCMotor();
     final private ControlHubIMU imu = new ControlHubIMU();
+    final private double kpDrivetrain = 5;
     private Telemetry telemetry;
 
     public void init(HardwareMap hardwareMap, Telemetry telemetry) {
-        rearLeftMotor.init(hardwareMap, "rearLeft", false, 0);
-        rearRightMotor.init(hardwareMap, "rearRight", false, 0);
-        frontLeftMotor.init(hardwareMap, "frontLeft", false, 0);
-        frontRightMotor.init(hardwareMap, "frontRight", false, 0);
+        rearLeftMotor.init(hardwareMap, "rearLeft", false, 0, kpDrivetrain);
+        rearRightMotor.init(hardwareMap, "rearRight", false, 0, kpDrivetrain);
+        frontLeftMotor.init(hardwareMap, "frontLeft", false, 0, kpDrivetrain);
+        frontRightMotor.init(hardwareMap, "frontRight", false, 0, kpDrivetrain);
         this.telemetry = telemetry;
 
         // reverse left side motors so that left and right motors spin in the same direction given positive or negative power

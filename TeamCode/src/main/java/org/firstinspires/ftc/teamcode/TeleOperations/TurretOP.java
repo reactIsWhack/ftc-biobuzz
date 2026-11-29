@@ -16,9 +16,9 @@ public class TurretOP extends OpMode {
     @Override
     public void init() {
         // turret.init(hardwareMap);
-        intakeMotorLeft.init(hardwareMap, "intakeMotorLeft", false, 5);
-        intakeMotorRight.init(hardwareMap, "intakeMotorRight", false, 5);
-        shootingMotor.init(hardwareMap, "shootingMotor", true, 65);
+        intakeMotorLeft.init(hardwareMap, "intakeMotorLeft", false, 5, 5);
+        intakeMotorRight.init(hardwareMap, "intakeMotorRight", false, 5, 5);
+        shootingMotor.init(hardwareMap, "shootingMotor", true, 65, 5);
         intakeMotorRight.reverseDirection();
         turret.init(hardwareMap);
     }
